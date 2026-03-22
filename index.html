@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eon Centennial Express Hotel Iloilo</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-content">
+    <div class="logo-container">
+      <span class="bell-icon">🛎</span>
+      <div class="logo-text">
+        <span class="main-title">StayEon.ph</span>
+        
+      </div>
+    </div>
+    <div class="header-right">
+      <nav class="nav-links">
+        <a href="#">Groups</a>
+        <a href="#">My Booking</a>
+        <select class="lang-select"><option>English</option></select>
+      </nav>
+      <div class="contact-info">
+        <span class="phone-number">📞 (866) 238-4218</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main-container">
+  <section class="hero-section">
+    <div class="hero-image">
+      <img src="img/Eon Centennial Express Hotel Iloilo.png" alt="Hotel Main Poster">
+    </div>
+    <div class="hero-description">
+      <h1>Eon Centennial Express Hotel Iloilo</h1>
+      <p>An economy hotel for travelers located at Valeria Extension, Iloilo City. We offer affordable and comfortable accommodation for tourists, business travelers, and backpackers seeking convenience.</p>
+      <div class="quick-tags">
+        <span>✔ Free Wi-Fi</span>
+        <span>✔ Air Conditioning</span>
+        <span>✔ City Proper Location</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="booking-bar">
+    <div class="input-group">
+        <label>Check-in</label>
+        <input type="date" id="checkIn">
+    </div>
+
+    <div class="input-group">
+        <label>Check-out</label>
+        <input type="date" id="checkOut">
+    </div>
+
+    <div class="input-group guest-column">
+        <label>Guests</label>
+        <div class="guest-dropdowns">
+            <select id="adultSelect" onchange="suggestRoom()">
+                <option value="1">1 Adult</option>
+                <option value="2">2 Adults</option>
+                <option value="3">3 Adults</option>
+                <option value="4">4 Adults</option>
+            </select>
+            <select id="kidsSelect" onchange="suggestRoom()">
+                <option value="0">0 Kids</option>
+                <option value="1">1 Kid</option>
+                <option value="2">2 Kids</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="input-group recommendation-group">
+        <label>Recommended Room</label>
+        <select id="roomSelect" disabled>
+            <option value="standard">Standard Single (Max 2)</option>
+            <option value="deluxe">Deluxe Double (Max 2)</option>
+            <option value="executive">Executive Suite (Max 4)</option>
+        </select>
+    </div>
+</div>
+
+ <h2 class="section-title">Available Rooms</h2>
+<div class="rooms-grid">
+    
+    <div class="room-card">
+        <div class="pax-reminder">Up to 2 Guests</div>
+        <img src="img/cozy room.png" alt="Standard Single">
+        <div class="room-details">
+            <h3>Standard Single</h3>
+            <p>Efficient space for solo travelers or couples.</p>
+            <span class="price">₱2,500 <span>/ Night</span></span>
+            <a href="standard_room.html" class="room-link" data-max="2">
+                <button class="book-btn">Book Now</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="room-card">
+        <div class="pax-reminder">Up to 3 Guests</div>
+        <img src="img/rooom2.png" alt="Deluxe Double">
+        <div class="room-details">
+            <h3>Deluxe Double</h3>
+            <p>Spacious room with two beds and city views.</p>
+            <span class="price">₱3,500 <span>/ Night</span></span>
+            <a href="deluxe_room.html" class="room-link" data-max="3">
+                <button class="book-btn">Book Now</button>
+            </a>
+        </div>
+    </div>
+
+    <div class="room-card">
+        <div class="pax-reminder">Up to 4 Guests</div>
+        <img src="img/room2.png" alt="Executive Suite">
+        <div class="room-details">
+            <h3>Executive Suite</h3>
+            <p>Luxury suite with premium amenities and extra space.</p>
+            <span class="price">₱5,000 <span>/ Night</span></span>
+            <a href="executive_suite.html" class="room-link" data-max="4">
+                <button class="book-btn">Book Now</button>
+            </a>
+        </div>
+    </div>
+
+</div>
+
+ <section class="location-split">
+
+    <div class="location-text">
+
+        <h2>Find Us in Iloilo</h2>
+
+        <p><strong>Eon Centennial Express Hotel</strong></p>
+
+        <p>Valeria Extension, Iloilo City Proper, Iloilo City, 5000 Philippines</p>
+
+        <p class="landmark">📍 Near PHINMA University of Iloilo and Plaza Libertad.</p>
+
+        <a href="https://maps.app.goo.gl/9Z7W2rG6S5yXWz5m9" class="directions-btn" target="_blank">Get Directions</a>
+
+    </div>
+
+    <div class="map-frame">
+
+        <iframe
+
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3920.258807383679!2d122.56453967586617!3d10.704128559902602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33eeeb64517c0ad3%3A0x5ddcbc04f9ff02fc!2sEon%20Centennial%20Express%20Hotel!5e0!3m2!1sen!2sph!4v1708285000000!5m2!1sen!2sph"
+
+            width="100%"
+
+            height="350"
+
+            style="border:0;"
+
+            allowfullscreen=""
+
+            loading="lazy">
+
+        </iframe>
+
+    </div>
+
+</section>
+</main>
+
+<script>
+function suggestRoom() {
+    const adults = parseInt(document.getElementById('adultSelect').value) || 0;
+    const kids = parseInt(document.getElementById('kidsSelect').value) || 0;
+    const total = adults + kids;
+    const roomDropdown = document.getElementById('roomSelect');
+    const roomLinks = document.querySelectorAll('.room-link');
+
+    // 1. Check for groups over 4
+    if (total > 4) {
+        roomDropdown.innerHTML = '<option value="none" selected>No Available Room</option>';
+        roomDropdown.style.color = "red";
+        roomLinks.forEach(link => {
+            const btn = link.querySelector('.book-btn');
+            btn.disabled = true;
+            btn.innerText = "Not Available";
+            btn.style.opacity = "0.5";
+            link.style.pointerEvents = "none";
+        });
+        return; 
+    }
+
+    // 2. Normal capacity reset
+    roomDropdown.style.color = "";
+    roomDropdown.innerHTML = `
+        <option value="standard">Standard Single (Max 2)</option>
+        <option value="deluxe">Deluxe Double (Max 3)</option>
+        <option value="executive">Executive Suite (Max 4)</option>
+    `;
+
+    // 3. Update Recommendation and Block Rooms
+    if (total <= 2) roomDropdown.value = "standard";
+    else roomDropdown.value = "executive";
+
+    roomLinks.forEach(link => {
+        const maxPax = parseInt(link.getAttribute('data-max'));
+        const btn = link.querySelector('.book-btn');
+
+        if (total > maxPax) {
+            btn.disabled = true;
+            btn.innerText = "Max " + maxPax + " Pax";
+            btn.style.opacity = "0.5";
+            link.style.pointerEvents = "none"; // Blocks clicking
+        } else {
+            btn.disabled = false;
+            btn.innerText = "Book Now";
+            btn.style.opacity = "1";
+            link.style.pointerEvents = "auto";
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    suggestRoom(); // Initial check on load
+
+    document.querySelectorAll('.room-link').forEach(link => {
+        link.addEventListener('click', function(event) {
+            const btn = this.querySelector('.book-btn');
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+
+            if (btn.disabled) {
+                event.preventDefault();
+                return;
+            }
+
+            if (!checkIn || !checkOut) {
+                alert("Please select your Check-in and Check-out dates first!");
+                event.preventDefault();
+                return;
+            }
+
+            // Save data
+            localStorage.setItem('checkInDate', checkIn);
+            localStorage.setItem('checkOutDate', checkOut);
+            localStorage.setItem('totalPax', (parseInt(document.getElementById('adultSelect').value) + parseInt(document.getElementById('kidsSelect').value)));
+        });
+    });
+});
+</script>
+</body>
+</html>
+
+<script>
+/**
+ * 1. SUGGESTION & BLOCKING LOGIC
+ */
+function suggestRoom() {
+    const adults = parseInt(document.getElementById('adultSelect').value) || 0;
+    const kids = parseInt(document.getElementById('kidsSelect').value) || 0;
+    const total = adults + kids;
+    
+    const roomDropdown = document.getElementById('roomSelect');
+    const roomLinks = document.querySelectorAll('.room-link');
+
+    // HANDLE TOTAL OVERFLOW: Max 4 guests for this hotel
+    if (total > 4) {
+        roomDropdown.innerHTML = '<option value="none" selected>No Available Room</option>';
+        roomDropdown.style.color = "red";
+        
+        roomLinks.forEach(link => {
+            const btn = link.querySelector('.book-btn');
+            btn.disabled = true;
+            btn.innerText = "Not Available";
+            btn.style.opacity = "0.5";
+            link.style.pointerEvents = "none";
+        });
+        return; 
+    }
+
+    // RESET DROPDOWN
+    roomDropdown.style.color = "";
+    roomDropdown.innerHTML = `
+        <option value="standard">Standard Single (Max 2)</option>
+        <option value="deluxe">Deluxe Double (Max 3)</option>
+        <option value="executive">Executive Suite (Max 4)</option>
+    `;
+
+    // FIXED AUTO-SUGGEST LOGIC
+    if (total <= 2) {
+        roomDropdown.value = "standard"; // 1-2 Pax
+    } else if (total === 3) {
+        roomDropdown.value = "deluxe";   // 3 Pax now correctly suggests Deluxe
+    } else {
+        roomDropdown.value = "executive"; // 4 Pax
+    }
+
+    // ROOM-SPECIFIC BLOCKING
+    roomLinks.forEach(link => {
+        const maxPax = parseInt(link.getAttribute('data-max'));
+        const btn = link.querySelector('.book-btn');
+
+        if (total > maxPax) {
+            btn.disabled = true;
+            btn.innerText = "Max " + maxPax + " Pax";
+            btn.style.opacity = "0.5";
+            link.style.pointerEvents = "none";
+        } else {
+            btn.disabled = false;
+            btn.innerText = "Book Now";
+            btn.style.opacity = "1";
+            link.style.pointerEvents = "auto";
+        }
+    });
+}
+
+/**
+ * 2. NAVIGATION & DATA STORAGE LOGIC
+ */
+document.addEventListener('DOMContentLoaded', function() {
+    suggestRoom();
+
+    document.querySelectorAll('.room-link').forEach(link => {
+        link.addEventListener('click', function(event) {
+            const btn = this.querySelector('.book-btn');
+            const maxPax = parseInt(this.getAttribute('data-max'));
+            const total = parseInt(document.getElementById('adultSelect').value) + 
+                          parseInt(document.getElementById('kidsSelect').value);
+            
+            if (btn.disabled || total > maxPax) {
+                event.preventDefault();
+                alert("This room only accepts " + maxPax + " guests.");
+                return;
+            }
+
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            const checkIn = dateInputs[0].value;
+            const checkOut = dateInputs[1].value;
+
+            if (!checkIn || !checkOut) {
+                alert("Please select your Check-in and Check-out dates first!");
+                event.preventDefault(); 
+                return;
+            }
+
+            localStorage.setItem('checkInDate', checkIn);
+            localStorage.setItem('checkOutDate', checkOut);
+            localStorage.setItem('totalPax', total);
+        });
+    });
+});
+
+/**
+ * 2. NAVIGATION & DATA STORAGE LOGIC
+ * Handles the click event for "Book Now" buttons.
+ */
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize room state on page load
+    suggestRoom();
+
+    document.querySelectorAll('.room-link').forEach(link => {
+        link.addEventListener('click', function(event) {
+            const btn = this.querySelector('.book-btn');
+            const maxPax = parseInt(this.getAttribute('data-max'));
+            const total = parseInt(document.getElementById('adultSelect').value) + 
+                          parseInt(document.getElementById('kidsSelect').value);
+            
+            // LAYER 1: Hard block if guest count exceeds room capacity
+            if (btn.disabled || total > maxPax) {
+                event.preventDefault();
+                alert("This room only accepts " + maxPax + " guests. Please select a larger room.");
+                return;
+            }
+
+            // LAYER 2: Date Validation
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            const checkIn = dateInputs[0].value;
+            const checkOut = dateInputs[1].value;
+
+            if (!checkIn || !checkOut) {
+                alert("Please select your Check-in and Check-out dates first!");
+                event.preventDefault(); 
+                return;
+            }
+
+            // LAYER 3: Data Storage for Checkout
+            localStorage.setItem('checkInDate', checkIn);
+            localStorage.setItem('checkOutDate', checkOut);
+            localStorage.setItem('totalPax', total);
+        });
+    });
+});
+</script>
+</body>
+</html>

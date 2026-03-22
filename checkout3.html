@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Booking - Eon Centennial</title>
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+<div class="checkout-container">
+    <header class="checkout-header">
+        <a href="index.html" class="back-link">← Cancel and Return</a>
+        <h1>Complete Your Reservation</h1>
+    </header>
+
+    <div class="checkout-grid">
+        <form class="booking-form" action="save_booking.php" method="POST">
+            
+            <input type="hidden" name="room_type" id="hidden-room" value="Deluxe Double">
+            <input type="hidden" name="check_in" id="hidden-checkin">
+            <input type="hidden" name="check_out" id="hidden-checkout">
+            <input type="hidden" name="total_pax" id="hidden-pax">
+            <input type="hidden" name="total_price" id="hidden-price">
+
+            <section class="form-section">
+                <h2>1. Guest Information</h2>
+                <div class="input-group">
+                    <div class="field">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" placeholder="Juan" required>
+                    </div>
+                    <div class="field">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" placeholder="Dela Cruz" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="juan@example.com" required>
+                </div>
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" placeholder="0917 XXX XXXX" required>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>2. Special Requests</h2>
+                <textarea name="special_requests" placeholder="e.g., Late check-in, dietary requirements..."></textarea>
+            </section>
+
+            <section class="form-section">
+                <h2>3. Payment Method</h2>
+                <div class="payment-options">
+                    <label class="payment-card">
+                        <input type="radio" name="payment_method" value="gcash" onclick="togglePaymentDetails('gcash')" checked>
+                        <span class="payment-name">GCash</span>
+                    </label>
+                    
+                    <label class="payment-card">
+                        <input type="radio" name="payment_method" value="card" onclick="togglePaymentDetails('card')">
+                        <span class="payment-name">Credit/Debit Card</span>
+                    </label>
+                </div>
+
+                <div id="gcash-details" class="payment-instruction">
+                    <p><strong>Scan to Pay via GCash:</strong></p>
+                    <div class="qr-holder">
+                        <img src="img/qrcode.png" alt="GCash QR Code" class="qr-image">
+                        <p class="account-name">Eon Centennial Express Hotel</p>
+                    </div>
+                    <p class="qr-hint">Please take a screenshot of your successful transaction.</p>
+                </div>
+
+                <div id="card-details" class="payment-instruction" style="display:none;">
+                    <p>Proceed with card payment details below:</p>
+                    <input type="text" placeholder="Card Number" style="width: 100%; margin-bottom: 10px;">
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" placeholder="MM/YY" style="flex:1;">
+                        <input type="text" placeholder="CVV" style="flex:1;">
+                    </div>
+                </div>
+            </section>
+
+            <button type="submit" class="submit-booking-btn">PAY & COMPLETE BOOKING</button>
+        </form>
+
+        <aside class="booking-summary">
+            <h3>Booking Summary</h3>
+            <div class="summary-item">
+                <span>Room Type</span>
+                <strong id="display-room">Executive Suite</strong>
+            </div>
+            <div class="summary-item">
+                <span>Check-in</span>
+                <strong id="display-checkin">---</strong>
+            </div>
+            <div class="summary-item">
+                <span>Check-out</span>
+                <strong id="display-checkout">---</strong>
+            </div>
+            <div class="summary-item">
+                <span>Total Pax</span>
+                <strong id="display-pax">4 Guests</strong>
+            </div>
+            <hr>
+            <div class="total-row">
+                <span>Total Price</span>
+                <span class="final-price" id="display-price">P5,000</span>
+            </div>
+            <p class="terms">By clicking "Complete Booking," you agree to our terms.</p>
+        </aside>
+    </div>
+</div>
+
+<script>
+    window.onload = function() {
+        // 1. Get data from memory
+        const savedIn = localStorage.getItem('checkInDate');
+        const savedOut = localStorage.getItem('checkOutDate');
+        const savedPax = localStorage.getItem('totalPax');
+        // Get the price text from the summary element
+        const currentPrice = document.getElementById('display-price').innerText;
+        
+        // 2. Update the visual Summary
+        if (savedIn) document.getElementById('display-checkin').innerText = savedIn;
+        if (savedOut) document.getElementById('display-checkout').innerText = savedOut;
+        if (savedPax) document.getElementById('display-pax').innerText = savedPax + " Guests";
+
+        // 3. Set the Hidden Inputs so PHP can see the data
+        document.getElementById('hidden-checkin').value = savedIn;
+        document.getElementById('hidden-checkout').value = savedOut;
+        document.getElementById('hidden-pax').value = savedPax;
+        document.getElementById('hidden-price').value = currentPrice; // Saves "P2,500"
+    };
+
+    function togglePaymentDetails(type) {
+        document.getElementById('gcash-details').style.display = (type === 'gcash') ? 'block' : 'none';
+        document.getElementById('card-details').style.display = (type === 'card') ? 'block' : 'none';
+    }
+</script>
+
+</body>
+</html>
